@@ -1,0 +1,27 @@
+@import url('https://fonts.googleapis.com/css2?family=Do+Hyeon&display=swap');
+
+#box span {
+    color:rgb(2, 112, 2);
+}
+
+* {
+font-family: "Do Hyeon", sans-serif;
+}
+
+#box .modal-body{
+    font-size: 20px;
+    color:rgb(167, 167, 167);
+}
+
+h3 {
+    color: rgb(167, 167, 167);
+}
+
+.text-center.mb-5 {
+    color: rgb(167, 167, 167);
+}
+
+table.dataframe th, td {
+    text-align: center;   /* 가운데 정렬 */
+    vertical-align: middle; /* 세로도 가운데 맞춤 */
+}
