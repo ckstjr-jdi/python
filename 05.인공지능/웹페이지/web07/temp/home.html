@@ -1,7 +1,8 @@
 <div class="my-5">
     <h1 class="text-center mb-5">{{title}}</h1>
     <div class="mb-2">
-        <button id="pred" class="btn btn-success px-5   ">생존예측</button>
+        <button id="predict" class="btn btn-success px-5">생존예측</button>
+        <button id="reset" class="btn btn-danger px-5">초기화</button>
     </div>
     <div id="test"></div>
     <div class="text-center">
@@ -17,18 +18,56 @@
 
     getData();
 
-    $("#pred").on("click", function(){
+    $("#reset").on("click", function(){
+        if(confirm('정말로 초기화하실래요')){
+            $.ajax({
+                type:'get',
+                url:"/reset",
+                success:function(data){
+                    if(data=='success'){
+                    $("#box").modal("show");
+                    $("#box .modal-body").html("예측을 성공했습니다.");
+                    page=1;
+                    getData();
+                    }
+                }
+            })
+            
+        }else{
+            $("#box").modal('show')
+            $("#box .modal-body").html("초기화를 취소했습니다.")
+        }
+    })
+   $("#predict").on("click", function(){
         $.ajax({
             type:"get",
             url:"/predict",
             success:function(data){
-                alert(data);
+                if(data=='success'){
+                $("#box").modal("show");
+                $("#box .modal-body").html("예측을 성공했습니다.");
                 page=1;
                 getData();
+                }
             }
-        })
-        getData()
-    });
+        });
+    });    
+    // $("#pred").on("click", function(){
+    //     $.ajax({
+    //         type:"get",
+    //         url:"/predict",
+    //         success:function(data){
+    //             if(data=='success'){
+    //                 $("#box").modal('show');
+    //                 $("#box .modal-body").html("예측을 성공했습니다.");
+    //                 alert(data);
+    //                 page=1;
+    //                 getData();
+    //             }
+
+    //         }
+    //     })
+    // });
 
     $("#prev").on("click", function(){
         page -=1;

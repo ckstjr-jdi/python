@@ -3,6 +3,14 @@ import pandas as pd
 
 app = Flask(__name__, template_folder='temp', static_folder='static')
 
+@app.route('/reset')
+def reset():
+    df_test = pd.read_csv('data/타이타닉/test.csv')
+    df_test['pred'] = ''
+    df_test.to_csv('data/타이타닉/test.csv', index=False)
+    return "success"
+
+
 @app.route('/predict')
 def predict():
     from sklearn.neighbors import KNeighborsClassifier
@@ -16,14 +24,14 @@ def predict():
 
     model.fit(X, y)  #모델 학습
 
-    X_pred = test.iloc[:, :].values
+    X_pred = test.iloc[:, 1:].values
     y_pred = model.predict(X_pred) #모델을 사용하여 예측
 
     df_test = pd.read_csv('data/타이타닉/test.csv')
     df_test['pred'] =  y_pred
     df_test.to_csv('data/타이타닉/test.csv', index=False)
     # return True
-    return "예측이 완료되었습니다"
+    return "success"
 
 @app.route('/data')
 def data():
