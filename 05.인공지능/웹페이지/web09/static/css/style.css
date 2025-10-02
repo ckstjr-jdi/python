@@ -1,0 +1,72 @@
+@import url('https://fonts.googleapis.com/css2?family=Do+Hyeon&display=swap');
+
+#news h5 {
+    font-size: 1.25rem;      /* 글자 크기 키우기 */
+    color: #0d6dfdc5;          /* 파란색 (Bootstrap primary 색상) */
+    margin-bottom: 0.5rem;   /* 아래 여백 */
+    border-left: 4px solid #0d6dfdc5; /* 왼쪽 강조선 */
+    padding-left: 8px;       /* 선과 글자 간격 */
+}
+
+.description {
+    cursor: pointer;
+}
+
+.copyright {
+    font-size: 20px;   
+    color: rgb(124, 124, 124);      
+    font-weight: normal; /* 두껍지 않게 */
+    opacity: 0.7;        /* 좀 더 연하게 */
+}
+
+* {
+font-family: "Do Hyeon", sans-serif;
+}
+
+#box .modal-body{
+    font-size: 20px;
+    color:rgb(124, 124, 124);
+}
+
+h3 {
+    color: rgb(124, 124, 124);
+}
+
+table.dataframe th, td {
+    text-align: center;   /* 가운데 정렬 */
+    vertical-align: middle; /* 세로도 가운데 맞춤 */
+}
+
+/* 선택된 탭 */
+.nav-tabs .nav-link.active {
+    background-color: #198754 !important; /* Bootstrap success 초록색 */
+    color: #fff !important;              /* 글씨는 흰색 */
+    border-color: #198754 #198754 #fff;  /* 탭 경계선 색 */
+}
+
+/* 선택되지 않은 탭 */
+.nav-tabs .nav-link {
+    color:  rgb(124, 124, 124) !important;        /* 글자색 검정 */
+    background-color: #fff !important; /* 배경 흰색 */
+    border: 1px solid #dee2e6 !important;     /* 기본 테두리 */
+}
+
+/* 기본 상태: 회색 */
+.navbar-nav .nav-link {
+  color: #ccc !important;
+  transition: color 0.2s ease-in-out;
+}
+
+/* 마우스 올렸을 때: 밝은 흰색 */
+.navbar-nav .nav-link:hover {
+  color: #f5f5f5 !important;
+}
+
+
+.title{
+    font-size: 12px;
+}
+
+#result img{
+    cursor: pointer;
+}
